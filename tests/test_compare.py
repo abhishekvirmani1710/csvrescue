@@ -42,6 +42,13 @@ def test_sorted_file_is_repaired_with_a_damaged_key():
     assert sorted(result.repaired.rows) == ROWS
 
 
+def test_key_of_only_zeros_is_matched():
+    before = Table(["id", "v"], [["000", "a"], ["001", "b"]])
+    result = compare(before, Table(["id", "v"], [["1", "b"], ["0", "a"]]), key="id")
+    assert result.repaired.rows == [["001", "b"], ["000", "a"]]
+    assert not result.missing_rows and not result.added_rows
+
+
 def test_two_swapped_rows_are_left_alone():
     header, long = ["ref", "a", "b"], ["8412345678901234567", "8412345678901234599"]
     rows = [[long[i % 2], f"a{i}", f"b{i}"] for i in range(40)]
