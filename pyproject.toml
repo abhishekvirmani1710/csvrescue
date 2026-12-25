@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csvrescue"
+dynamic = ["version"]
+description = "Find and undo the damage spreadsheets do to CSV files, while keeping real edits."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "csvrescue contributors" }]
+keywords = ["csv", "excel", "data-quality", "leading-zeros", "scientific-notation", "mojibake", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business :: Financial :: Spreadsheet",
+  "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+csvrescue = "csvrescue.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abhishekvirmani1710/csvrescue"
+Issues = "https://github.com/abhishekvirmani1710/csvrescue/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "csvrescue.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
