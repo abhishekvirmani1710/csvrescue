@@ -68,7 +68,7 @@ def _by_key(before: Table, after: Table, a: int, b: int, key: str) -> List[Tuple
     stripped: Dict[str, List[int]] = {}
     for value, i in left.items():
         if i not in used and value.isdigit():
-            stripped.setdefault(value.lstrip("0"), []).append(i)
+            stripped.setdefault(value.lstrip("0") or "0", []).append(i)
     for value, j in right.items():
         match = stripped.get(value, []) if value.isdigit() else []
         if len(match) == 1:
